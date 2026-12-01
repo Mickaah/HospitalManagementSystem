@@ -30,7 +30,7 @@ import javax.swing.*;
  */
 public class HospitalSysApp extends JFrame implements ActionListener{
     private JLabel Title, landing, hoslogo; //logo name added
-   private JButton gtpatient, gtdoc, gtappt;
+   private JButton gtpatient, gtdoc, gtappt, appinfo;
    private JPanel backgroundPanel;
    private ImageIcon image;
     
@@ -85,9 +85,15 @@ public class HospitalSysApp extends JFrame implements ActionListener{
         gtappt.setFont(new Font("Western", Font.PLAIN, 20));
         add(gtappt);
         
+        appinfo = new JButton("About Us");
+        appinfo.setBounds(450, 20, 100, 40);
+        appinfo.setFont(new Font("Western", Font.PLAIN, 14));
+        add(appinfo);
+        
         gtpatient.addActionListener(this);
         gtdoc.addActionListener(this);
         gtappt.addActionListener(this);
+        appinfo.addActionListener(this);
     }
 
     @Override
@@ -106,6 +112,11 @@ public class HospitalSysApp extends JFrame implements ActionListener{
             hospitalmanagementsystem.GUI.Appointmenttab appt = new hospitalmanagementsystem.GUI.Appointmenttab();
             this.setVisible(false);
             appt.setVisible(true);
+        }
+        else if (e.getSource() == appinfo){
+            hospitalmanagementsystem.GUI.AboutUs about = new hospitalmanagementsystem.GUI.AboutUs();
+            this.setVisible(false);
+            about.setVisible(true);
         }
     }
 }
